@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECARD Owner Login</title>
+<style>
+:root{--ink:#17132b;--mut:#6e6886;--line:#e4e1f2;--bg:#f5f3ff;--ac:#7c3aed}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#3a0ca3,#f72585 60%,#ff9e00);font-family:system-ui,"Noto Sans Sinhala",sans-serif;color:var(--ink)}
+.box{width:min(420px,100%);background:#fff;border-radius:20px;padding:26px;box-shadow:0 20px 60px #14052d55}.logo{text-align:center;font-size:28px;font-weight:800}.sub{text-align:center;color:var(--mut);font-size:14px;margin:5px 0 22px}label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}input:focus{outline:2px solid var(--ac);border-color:transparent}button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;font-size:15px;cursor:pointer}.err{min-height:20px;color:#c0262d;font-size:13px;margin:10px 0}.hint{font-size:12px;line-height:1.55;color:var(--mut);margin-top:18px}.back{display:block;text-align:center;margin-top:18px;color:var(--ac);font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="logo">ECARD</div>
+  <div class="sub">හිමිකරුගේ පාලන පිටුව</div>
+  <form id="loginForm">
+    <label for="pw">Owner password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="මුරපදය ඇතුළත් කරන්න" autofocus>
+    <div class="err" id="err" aria-live="polite"></div>
+    <button type="submit">Open Editor / Editor වෙත ඇතුල් වන්න</button>
+  </form>
+  <p class="hint">මෙම පිටුව profile QR code එකෙන් භාවිත නොවේ. Profile එක edit කිරීමට පමණක් භාවිත කරන්න.</p>
+  <a class="back" href="./">Public e-card එක බලන්න</a>
+</main>
+<script>
+'use strict';
+const PASSWORD_HASH='34c061c03b34ecf3cd704c6be280768bec84c89a68bf6be8e121a8afbdd50fc3';
+async function sha256(value){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('loginForm').addEventListener('submit',async event=>{event.preventDefault();const err=document.getElementById('err');err.textContent='';try{if(await sha256(document.getElementById('pw').value)!==PASSWORD_HASH)throw new Error('wrong');sessionStorage.setItem('ecard_admin','1');location.href='./'}catch(e){err.textContent='මුරපදය වැරදියි. නැවත උත්සාහ කරන්න.'}});
+</script>
+</body>
+</html>
